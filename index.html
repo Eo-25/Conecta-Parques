@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conecta Parques: Plataforma municipal para descubrir, evaluar y reservar espacios verdes, parques zonales, ciclovías y actividades comunitarias en tiempo real.">
+    <title>Conecta Parques | Espacios Verdes y Comunidad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#ContenidoPrincipal" class="EnlaceSaltoAccesible">Saltar al contenido principal</a>
+
+    <!-- Encabezado: Nombre y descripción breve -->
+    <header class="EncabezadoPrincipal" role="banner">
+        <div class="ContenedorAncho EncabezadoInterno">
+            <div class="IdentidadMarca">
+                <div class="LogotipoIcono" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L7 10h3l-4 7h12l-4-7h3L12 2z"></path>
+                        <path d="M12 17v5"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="TituloApp">Conecta Parques</h1>
+                    <p class="DescripcionApp">Tu guía municipal en tiempo real para explorar parques zonales, ciclovías, disponibilidad y reservar actividades sin complicaciones.</p>
+                </div>
+            </div>
+            <div class="EstadoSistema" aria-live="polite">
+                <span class="IndicadorEnVivo"></span>
+                <span>Información actualizada hoy</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal en Dos Columnas -->
+    <main id="ContenidoPrincipal" class="ContenedorAncho DistribucionPrincipal" role="main">
+        
+        <!-- SECCIÓN IZQUIERDA: Mapa interactivo simulado, filtros de parques, resultados y botón Buscar más -->
+        <section class="ColumnaIzquierda" aria-labelledby="TituloSeccionParques">
+            <div class="CabeceraSeccion">
+                <h2 id="TituloSeccionParques" class="TituloSeccion">Parques y Espacios Cercanos</h2>
+                <button type="button" id="BotonLimpiarFiltrosParques" class="BotonSecundarioPequeno" aria-label="Limpiar todos los filtros de parques">
+                    Limpiar filtros
+                </button>
+            </div>
+
+            <!-- Mapa Interactivo Simulado -->
+            <div class="TarjetaMapa" role="region" aria-label="Mapa interactivo de parques cercanos">
+                <div class="BarraSuperiorMapa">
+                    <span class="EtiquetaMapa">Mapa Interactivo Municipal (Radio 5 km)</span>
+                    <span id="ContadorPinesMapa" class="InsigniaConteo">6 espacios visibles</span>
+                </div>
+                <div id="LienzoMapaSimulado" class="LienzoMapa" tabindex="0" aria-label="Área del mapa con ubicaciones de parques. Usa los marcadores para ver detalles.">
+                    <!-- Elementos gráficos simulados del entorno urbano -->
+                    <div class="RioSimulado" aria-hidden="true"></div>
+                    <div class="CicloviaSimulada" aria-hidden="true" title="Ruta de Ciclovía Principal"></div>
+                    <div class="CalleHorizontal" aria-hidden="true"></div>
+                    <div class="CalleVertical" aria-hidden="true"></div>
+                    
+                    <!-- Marcador de ubicación actual del vecino -->
+                    <div class="UbicacionUsuario" style="top: 52%; left: 48%;" title="Tu ubicación actual aproximada">
+                        <span class="PulsoUsuario" aria-hidden="true"></span>
+                        <span class="PuntoUsuario" aria-hidden="true"></span>
+                        <span class="EtiquetaUsuario">Estás aquí</span>
+                    </div>
+
+                    <!-- Pines dinámicos generados por JS -->
+                    <div id="ContenedorMarcadoresMapa" class="ContenedorMarcadores"></div>
+                </div>
+                <div class="LeyendaMapa" aria-hidden="true">
+                    <span><i class="MuestraPin Disponible"></i> Disponible</span>
+                    <span><i class="MuestraPin Limitado"></i> Aforo limitado</span>
+                    <span><i class="MuestraCiclovia"></i> Ciclovía conectada</span>
+                </div>
+            </div>
+
+            <!-- Filtros de Parques: Accesibilidad, Proximidad y Zonas de Juegos + Búsqueda guiada -->
+            <form id="FormularioFiltrosParques" class="PanelFiltros" aria-label="Filtros de búsqueda de parques">
+                <div class="GrupoBusquedaGuiada">
+                    <label for="EntradaBusquedaParque" class="EtiquetaCampo">¿Qué buscas hoy? (Opcional)</label>
+                    <input type="search" id="EntradaBusquedaParque" class="CampoTexto" placeholder="Ej. correr, sombra, bicis, tranquilidad..." autocomplete="off">
+                </div>
+
+                <div class="RejillaFiltrosParques">
+                    <div class="GrupoCampo">
+                        <label for="FiltroAccesibilidad" class="EtiquetaCampo">Accesibilidad</label>
+                        <select id="FiltroAccesibilidad" class="SelectorFiltro">
+                            <option value="todos">Todas las opciones</option>
+                            <option value="silla-ruedas">Rampas y acceso universal</option>
+                            <option value="mascotas">Pet-friendly (con correa)</option>
+                            <option value="estacionamiento">Estacionamiento bici/auto</option>
+                        </select>
+                    </div>
+
+                    <div class="GrupoCampo">
+                        <label for="FiltroProximidadParque" class="EtiquetaCampo">Proximidad (traslado)</label>
+                        <select id="FiltroProximidadParque" class="SelectorFiltro">
+                            <option value="todos">Cualquier distancia</option>
+                            <option value="1.5">Hasta 1.5 km (15 min a pie)</option>
+                            <option value="3.0">Hasta 3 km (10 min en bici)</option>
+                            <option value="5.0">Hasta 5 km (20 min en bus)</option>
+                        </select>
+                    </div>
+
+                    <div class="GrupoCampo">
+                        <label for="FiltroZonaJuegos" class="EtiquetaCampo">Zonas y equipamiento</label>
+                        <select id="FiltroZonaJuegos" class="SelectorFiltro">
+                            <option value="todos">Todas las zonas</option>
+                            <option value="juegos-infantiles">Juegos infantiles seguros</option>
+                            <option value="canchas-deportivas">Canchas multiusos</option>
+                            <option value="ciclovia">Ruta de ciclovía</option>
+                            <option value="areas-verdes">Áreas verdes y picnic</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Resultados de Parques -->
+            <div class="BarraResultados">
+                <p id="ResumenResultadosParques" class="TextoResumen" role="status" aria-live="polite">Mostrando 4 de 6 parques cercanos</p>
+            </div>
+
+            <div id="ListaResultadosParques" class="ListaTarjetasParques" aria-live="polite"></div>
+
+            <!-- Botón Buscar más -->
+            <div class="ContenedorBotonMas">
+                <button type="button" id="BotonBuscarMasParques" class="BotonPrincipalContorno">
+                    Buscar más parques
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DERECHA: Actividades de la semana, tarjetas informativas y filtros por edad, duración y proximidad -->
+        <aside class="ColumnaDerecha" aria-labelledby="TituloSeccionActividades">
+            <div class="CabeceraSeccion">
+                <h2 id="TituloSeccionActividades" class="TituloSeccion">Actividades de la Semana</h2>
+                <button type="button" id="BotonLimpiarFiltrosActividades" class="BotonSecundarioPequeno" aria-label="Limpiar filtros de actividades">
+                    Limpiar filtros
+                </button>
+            </div>
+
+            <p class="SubtituloSeccion">Reserva tu cupo en 1 paso. Sin formularios extensos ni pantallas múltiples.</p>
+
+            <!-- Filtros de Actividades: Edad, Duración y Proximidad -->
+            <form id="FormularioFiltrosActividades" class="PanelFiltros" aria-label="Filtros de actividades semanales">
+                <div class="RejillaFiltrosActividades">
+                    <div class="GrupoCampo">
+                        <label for="FiltroEdadActividad" class="EtiquetaCampo">Edad</label>
+                        <select id="FiltroEdadActividad" class="SelectorFiltro">
+                            <option value="todos">Todas las edades</option>
+                            <option value="infantil">Infantil (4 - 11 años)</option>
+                            <option value="jovenes">Jóvenes (12 - 17 años)</option>
+                            <option value="adultos">Adultos (18+ años)</option>
+                            <option value="adulto-mayor">Adulto mayor (60+ años)</option>
+                            <option value="familiar">Toda la familia</option>
+                        </select>
+                    </div>
+
+                    <div class="GrupoCampo">
+                        <label for="FiltroDuracionActividad" class="EtiquetaCampo">Duración</label>
+                        <select id="FiltroDuracionActividad" class="SelectorFiltro">
+                            <option value="todos">Cualquier duración</option>
+                            <option value="45">Cortas (45 min)</option>
+                            <option value="60">Estándar (1 hora)</option>
+                            <option value="90">Extendidas (1h 30m)</option>
+                        </select>
+                    </div>
+
+                    <div class="GrupoCampo">
+                        <label for="FiltroProximidadActividad" class="EtiquetaCampo">Proximidad</label>
+                        <select id="FiltroProximidadActividad" class="SelectorFiltro">
+                            <option value="todos">Cualquier distancia</option>
+                            <option value="1.5">Muy cerca (≤ 1.5 km)</option>
+                            <option value="3.0">Cerca (≤ 3 km)</option>
+                            <option value="5.0">En el distrito (≤ 5 km)</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+            <div class="BarraResultados">
+                <p id="ResumenResultadosActividades" class="TextoResumen" role="status" aria-live="polite">Mostrando 6 actividades disponibles</p>
+            </div>
+
+            <!-- Tarjetas Informativas de Actividades -->
+            <div id="ListaTarjetasActividades" class="ListaTarjetasActividades" aria-live="polite"></div>
+        </aside>
+    </main>
+
+    <!-- Panel / Modal de Detalles y Reserva Rápida (Heurística de control, libertad y prevención de errores) -->
+    <div id="SuperposicionModal" class="SuperposicionModal Oculto" role="dialog" aria-modal="true" aria-labelledby="TituloModalDetalle">
+        <div class="ContenedorModal">
+            <div class="CabeceraModal">
+                <button type="button" id="BotonRegresarModal" class="BotonRegresar" aria-label="Regresar al listado principal">
+                    <span aria-hidden="true">←</span> Regresar
+                </button>
+                <span id="EtiquetaTipoModal" class="InsigniaTipo">Detalle del Espacio</span>
+            </div>
+
+            <div id="CuerpoModalDetalle" class="CuerpoModal">
+                <!-- Contenido dinámico inyectado por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página sobrio -->
+    <footer class="PiePagina" role="contentinfo">
+        <div class="ContenedorAncho PieInterno">
+            <p><strong>Conecta Parques</strong> — Plataforma Municipal de Espacios Públicos y Recreación.</p>
+            <p class="TextoAccesibilidadPie">Diseñado bajo estándares de accesibilidad WCAG AA y principios de usabilidad.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

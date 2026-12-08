@@ -1,0 +1,903 @@
+/* ==========================================================================
+   CONECTA PARQUES - HOJA DE ESTILOS (CSS3)
+   Paleta estricta 60 / 30 / 10:
+   - 60% Verde Olivo (estructura, identidad, tarjetas base, encabezados y acentos naturales)
+   - 30% Blanco Hueso (fondos de lectura limpia, superficies de descanso visual)
+   - 10% Terracota (llamados a la acción, reservas, alertas de restricciones y focos)
+   ========================================================================== */
+
+:root {
+    /* 60% Verde Olivo y variantes tonales accesibles */
+    --VerdeOlivoPrincipal: #4A5D23;
+    --VerdeOlivoOscuro: #334216;
+    --VerdeOlivoMedio: #617832;
+    --VerdeOlivoSuave: #EBF0E1;
+    --VerdeOlivoBorde: #C7D3B0;
+
+    /* 30% Blanco Hueso y superficies neutras cálidas */
+    --BlancoHuesoFondo: #F9F7F2;
+    --BlancoHuesoTarjeta: #FFFFFF;
+    --BlancoHuesoSecundario: #F1EDE4;
+
+    /* 10% Terracota para acciones clave y alertas */
+    --TerracotaPrincipal: #C85A32;
+    --TerracotaOscuro: #A34320;
+    --TerracotaSuave: #FBECE6;
+
+    /* Tipografía y contraste WCAG AAA/AA */
+    --TextoPrincipal: #1E2418;
+    --TextoSecundario: #46503D;
+    --TextoSobreOscuro: #F9F7F2;
+
+    /* Estados semánticos */
+    --EstadoDisponibleBg: #E3F1E4;
+    --EstadoDisponibleTxt: #1E5626;
+    --EstadoLimitadoBg: #FDF1E6;
+    --EstadoLimitadoTxt: #9A411A;
+
+    /* Espaciado y radios */
+    --RadioTarjeta: 12px;
+    --RadioControl: 8px;
+    --SombraSuave: 0 4px 14px rgba(30, 36, 24, 0.06);
+    --SombraElevada: 0 12px 32px rgba(30, 36, 24, 0.16);
+    --TransicionRapida: 0.2s ease;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", sans-serif;
+    background-color: var(--BlancoHuesoFondo);
+    color: var(--TextoPrincipal);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Accesibilidad WCAG: Enlace de salto y foco visible de alto contraste */
+.EnlaceSaltoAccesible {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    background-color: var(--TerracotaPrincipal);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: var(--RadioControl);
+    font-weight: 600;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.EnlaceSaltoAccesible:focus {
+    top: 16px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--TerracotaPrincipal);
+    outline-offset: 2px;
+}
+
+.ContenedorAncho {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   ENCABEZADO (Dominio Verde Olivo 60%)
+   ========================================================================== */
+.EncabezadoPrincipal {
+    background-color: var(--VerdeOlivoPrincipal);
+    color: var(--TextoSobreOscuro);
+    padding: 22px 0;
+    border-bottom: 4px solid var(--VerdeOlivoOscuro);
+}
+
+.EncabezadoInterno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.IdentidadMarca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.LogotipoIcono {
+    width: 48px;
+    height: 48px;
+    background-color: var(--VerdeOlivoOscuro);
+    border: 1px solid rgba(249, 247, 242, 0.25);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--BlancoHuesoFondo);
+    flex-shrink: 0;
+}
+
+.TituloApp {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.DescripcionApp {
+    font-size: 0.95rem;
+    color: #E8EDE0;
+    max-width: 650px;
+    margin-top: 4px;
+}
+
+.EstadoSistema {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--VerdeOlivoOscuro);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.IndicadorEnVivo {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #8CE08A;
+    box-shadow: 0 0 0 3px rgba(140, 224, 138, 0.25);
+}
+
+/* ==========================================================================
+   DISTRIBUCIÓN PRINCIPAL EN DOS COLUMNAS (Estructura original respetada)
+   ========================================================================== */
+.DistribucionPrincipal {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 48px;
+    align-items: start;
+}
+
+.ColumnaIzquierda,
+.ColumnaDerecha {
+    background-color: var(--BlancoHuesoSecundario);
+    border: 1px solid var(--VerdeOlivoBorde);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.CabeceraSeccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--VerdeOlivoPrincipal);
+}
+
+.TituloSeccion {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--VerdeOlivoOscuro);
+}
+
+.SubtituloSeccion {
+    font-size: 0.9rem;
+    color: var(--TextoSecundario);
+    margin-bottom: 14px;
+}
+
+/* Botones */
+.BotonSecundarioPequeno {
+    background-color: var(--BlancoHuesoTarjeta);
+    color: var(--VerdeOlivoOscuro);
+    border: 1px solid var(--VerdeOlivoPrincipal);
+    padding: 6px 12px;
+    border-radius: var(--RadioControl);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--TransicionRapida), color var(--TransicionRapida);
+}
+
+.BotonSecundarioPequeno:hover {
+    background-color: var(--VerdeOlivoPrincipal);
+    color: var(--BlancoHuesoFondo);
+}
+
+.BotonPrincipalTerracota {
+    background-color: var(--TerracotaPrincipal);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 18px;
+    border-radius: var(--RadioControl);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color var(--TransicionRapida), transform 0.1s ease;
+}
+
+.BotonPrincipalTerracota:hover:not(:disabled) {
+    background-color: var(--TerracotaOscuro);
+}
+
+.BotonPrincipalTerracota:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.BotonPrincipalTerracota:disabled {
+    background-color: #8C8E89;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.BotonPrincipalContorno {
+    width: 100%;
+    background-color: var(--VerdeOlivoPrincipal);
+    color: var(--BlancoHuesoFondo);
+    border: 2px solid var(--VerdeOlivoPrincipal);
+    padding: 12px 20px;
+    border-radius: var(--RadioControl);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--TransicionRapida);
+}
+
+.BotonPrincipalContorno:hover {
+    background-color: var(--VerdeOlivoOscuro);
+    border-color: var(--VerdeOlivoOscuro);
+}
+
+.BotonDetalle {
+    background-color: var(--VerdeOlivoSuave);
+    color: var(--VerdeOlivoOscuro);
+    border: 1px solid var(--VerdeOlivoBorde);
+    padding: 9px 14px;
+    border-radius: var(--RadioControl);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--TransicionRapida);
+}
+
+.BotonDetalle:hover {
+    background-color: var(--VerdeOlivoPrincipal);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   MAPA INTERACTIVO SIMULADO (Sección Izquierda)
+   ========================================================================== */
+.TarjetaMapa {
+    background-color: var(--BlancoHuesoTarjeta);
+    border: 1px solid var(--VerdeOlivoBorde);
+    border-radius: var(--RadioTarjeta);
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--SombraSuave);
+}
+
+.BarraSuperiorMapa {
+    background-color: var(--VerdeOlivoSuave);
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--VerdeOlivoOscuro);
+    border-bottom: 1px solid var(--VerdeOlivoBorde);
+}
+
+.InsigniaConteo {
+    background-color: var(--VerdeOlivoPrincipal);
+    color: var(--BlancoHuesoFondo);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+}
+
+.LienzoMapa {
+    position: relative;
+    height: 250px;
+    background-color: #E6ECE0;
+    background-image: 
+        radial-gradient(#C7D3B0 1px, transparent 1px),
+        linear-gradient(to right, rgba(74, 93, 35, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 93, 35, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+    overflow: hidden;
+}
+
+/* Elementos urbanos simulados */
+.RioSimulado {
+    position: absolute;
+    top: -10%;
+    right: 18%;
+    width: 26px;
+    height: 120%;
+    background-color: #B9D6DF;
+    transform: rotate(18deg);
+    opacity: 0.8;
+}
+
+.CicloviaSimulada {
+    position: absolute;
+    top: 34%;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    border-top: 3px dashed var(--TerracotaPrincipal);
+    opacity: 0.75;
+}
+
+.CalleHorizontal {
+    position: absolute;
+    top: 68%;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.CalleVertical {
+    position: absolute;
+    top: 0;
+    left: 36%;
+    width: 12px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.UbicacionUsuario {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.PuntoUsuario {
+    width: 14px;
+    height: 14px;
+    background-color: #2563EB;
+    border: 2.5px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.EtiquetaUsuario {
+    margin-top: 3px;
+    background-color: rgba(30, 36, 24, 0.85);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* Pines de parques en el mapa */
+.PinMapa {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background-color: var(--VerdeOlivoPrincipal);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 3;
+    transition: transform var(--TransicionRapida), background-color var(--TransicionRapida);
+}
+
+.PinMapa:hover,
+.PinMapa.Activo {
+    background-color: var(--TerracotaPrincipal);
+    transform: translate(-50%, -105%) scale(1.08);
+    z-index: 5;
+}
+
+.PinMapa.Limitado {
+    background-color: #7D5A2A;
+}
+
+.LeyendaMapa {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    background-color: var(--BlancoHuesoTarjeta);
+    border-top: 1px solid var(--VerdeOlivoBorde);
+    font-size: 0.78rem;
+    color: var(--TextoSecundario);
+}
+
+.LeyendaMapa span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.MuestraPin {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.MuestraPin.Disponible {
+    background-color: var(--VerdeOlivoPrincipal);
+}
+
+.MuestraPin.Limitado {
+    background-color: #7D5A2A;
+}
+
+.MuestraCiclovia {
+    width: 16px;
+    height: 0;
+    border-top: 2px dashed var(--TerracotaPrincipal);
+    display: inline-block;
+}
+
+/* ==========================================================================
+   PANEL DE FILTROS (Claridad visual y reducción de carga cognitiva)
+   ========================================================================== */
+.PanelFiltros {
+    background-color: var(--BlancoHuesoTarjeta);
+    border: 1px solid var(--VerdeOlivoBorde);
+    border-radius: var(--RadioTarjeta);
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.GrupoBusquedaGuiada {
+    margin-bottom: 12px;
+}
+
+.RejillaFiltrosParques,
+.RejillaFiltrosActividades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.GrupoCampo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.EtiquetaCampo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--VerdeOlivoOscuro);
+}
+
+.CampoTexto,
+.SelectorFiltro {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1.5px solid var(--VerdeOlivoBorde);
+    border-radius: var(--RadioControl);
+    background-color: var(--BlancoHuesoFondo);
+    color: var(--TextoPrincipal);
+    font-size: 0.88rem;
+    font-family: inherit;
+    transition: border-color var(--TransicionRapida);
+}
+
+.CampoTexto:hover,
+.SelectorFiltro:hover {
+    border-color: var(--VerdeOlivoPrincipal);
+}
+
+.BarraResultados {
+    margin-bottom: 12px;
+}
+
+.TextoResumen {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--TextoSecundario);
+}
+
+/* ==========================================================================
+   TARJETAS DE PARQUES Y ACTIVIDADES (Jerarquía escaneable sin texto saturado)
+   ========================================================================== */
+.ListaTarjetasParques,
+.ListaTarjetasActividades {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.TarjetaItem {
+    background-color: var(--BlancoHuesoTarjeta);
+    border: 1px solid var(--VerdeOlivoBorde);
+    border-left: 5px solid var(--VerdeOlivoPrincipal);
+    border-radius: var(--RadioTarjeta);
+    padding: 16px;
+    box-shadow: var(--SombraSuave);
+    transition: transform var(--TransicionRapida), box-shadow var(--TransicionRapida);
+}
+
+.TarjetaItem:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30, 36, 24, 0.1);
+}
+
+.TarjetaItem.Resaltada {
+    border-color: var(--TerracotaPrincipal);
+    border-left-width: 6px;
+    background-color: #FFFDFB;
+}
+
+.CabeceraTarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.TituloTarjeta {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--TextoPrincipal);
+}
+
+.InsigniaEstado {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.InsigniaEstado.Disponible {
+    background-color: var(--EstadoDisponibleBg);
+    color: var(--EstadoDisponibleTxt);
+}
+
+.InsigniaEstado.Limitado {
+    background-color: var(--EstadoLimitadoBg);
+    color: var(--EstadoLimitadoTxt);
+}
+
+.MetaDatosRapidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--TextoSecundario);
+    margin-bottom: 10px;
+}
+
+.DatoClave {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.EtiquetasCaracteristicas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.EtiquetaChip {
+    background-color: var(--VerdeOlivoSuave);
+    color: var(--VerdeOlivoOscuro);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+}
+
+.AlertaRestriccionBreve {
+    background-color: var(--TerracotaSuave);
+    color: var(--TerracotaOscuro);
+    border-left: 3px solid var(--TerracotaPrincipal);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.PieTarjetaAcciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--BlancoHuesoSecundario);
+}
+
+.PrecioTexto {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--VerdeOlivoOscuro);
+}
+
+.GrupoBotonesTarjeta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ContenedorBotonMas {
+    margin-top: 16px;
+}
+
+.EstadoVacio {
+    background-color: var(--BlancoHuesoTarjeta);
+    border: 1px dashed var(--VerdeOlivoBorde);
+    border-radius: var(--RadioTarjeta);
+    padding: 24px;
+    text-align: center;
+    color: var(--TextoSecundario);
+}
+
+.EstadoVacio p {
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   MODAL DE DETALLES Y RESERVA EN 1 PASO (Prevención de errores Nielsen)
+   ========================================================================== */
+.SuperposicionModal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(30, 36, 24, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 900;
+}
+
+.SuperposicionModal.Oculto {
+    display: none;
+}
+
+.ContenedorModal {
+    background-color: var(--BlancoHuesoFondo);
+    border: 2px solid var(--VerdeOlivoPrincipal);
+    border-radius: 16px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--SombraElevada);
+}
+
+.CabeceraModal {
+    background-color: var(--VerdeOlivoPrincipal);
+    color: var(--BlancoHuesoFondo);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.BotonRegresar {
+    background-color: var(--BlancoHuesoFondo);
+    color: var(--VerdeOlivoOscuro);
+    border: none;
+    padding: 7px 14px;
+    border-radius: var(--RadioControl);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.BotonRegresar:hover {
+    background-color: var(--VerdeOlivoSuave);
+}
+
+.InsigniaTipo {
+    font-size: 0.82rem;
+    font-weight: 600;
+    background-color: var(--VerdeOlivoOscuro);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.CuerpoModal {
+    padding: 22px;
+}
+
+.TituloDetalleModal {
+    font-size: 1.4rem;
+    color: var(--VerdeOlivoOscuro);
+    margin-bottom: 6px;
+}
+
+.SubtituloDetalleModal {
+    font-size: 0.95rem;
+    color: var(--TextoSecundario);
+    margin-bottom: 16px;
+}
+
+.CuadriculaInfoDetalle {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.CajaDatoDetalle {
+    background-color: var(--BlancoHuesoTarjeta);
+    border: 1px solid var(--VerdeOlivoBorde);
+    border-radius: var(--RadioControl);
+    padding: 12px;
+}
+
+.CajaDatoDetalle strong {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--VerdeOlivoPrincipal);
+    margin-bottom: 4px;
+}
+
+.CajaDatoDetalle span {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--TextoPrincipal);
+}
+
+.BloqueRestriccionesModal {
+    background-color: var(--TerracotaSuave);
+    border: 1px solid var(--TerracotaPrincipal);
+    border-radius: var(--RadioControl);
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.BloqueRestriccionesModal h4 {
+    color: var(--TerracotaOscuro);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.BloqueRestriccionesModal ul {
+    padding-left: 20px;
+    font-size: 0.9rem;
+    color: var(--TextoPrincipal);
+}
+
+.FormularioReservaRapida {
+    background-color: var(--BlancoHuesoTarjeta);
+    border: 1px solid var(--VerdeOlivoBorde);
+    border-radius: var(--RadioTarjeta);
+    padding: 16px;
+}
+
+.FormularioReservaRapida h4 {
+    font-size: 1.05rem;
+    color: var(--VerdeOlivoOscuro);
+    margin-bottom: 12px;
+}
+
+.FilaCamposReserva {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.MensajeConfirmacionReserva {
+    background-color: var(--EstadoDisponibleBg);
+    border: 2px solid #2E7D32;
+    color: var(--EstadoDisponibleTxt);
+    border-radius: var(--RadioTarjeta);
+    padding: 16px;
+    margin-top: 14px;
+}
+
+.MensajeConfirmacionReserva h4 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.CodigoReserva {
+    display: inline-block;
+    background-color: #FFFFFF;
+    border: 1px dashed #2E7D32;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA
+   ========================================================================== */
+.PiePagina {
+    background-color: var(--VerdeOlivoOscuro);
+    color: var(--BlancoHuesoSecundario);
+    padding: 20px 0;
+    font-size: 0.88rem;
+}
+
+.PieInterno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.TextoAccesibilidadPie {
+    color: #C7D3B0;
+    font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE (Móvil y Tablet)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .DistribucionPrincipal {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .RejillaFiltrosParques,
+    .RejillaFiltrosActividades,
+    .CuadriculaInfoDetalle,
+    .FilaCamposReserva {
+        grid-template-columns: 1fr;
+    }
+
+    .TituloApp {
+        font-size: 1.35rem;
+    }
+
+    .ColumnaIzquierda,
+    .ColumnaDerecha {
+        padding: 16px;
+    }
+}
